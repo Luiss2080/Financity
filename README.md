@@ -18,16 +18,9 @@
     <img src="https://img.shields.io/badge/PRs-bienvenidos-brightgreen?style=flat-square" alt="PRs bienvenidos" />
   </p>
 
-  [Características](#-características) • 
-  [Arquitectura](#-arquitectura) • 
-  [Inicio Rápido](#-inicio-rápido) • 
-  [Pruebas](#-pruebas) • 
-  [Contribuir](#-contribuir) • 
-  [Documentación](./docs/FULL_SPEC.md)
+  [Inicio rápido](#-inicio-rápido) · [Características](#-características) · [Arquitectura](#️-arquitectura) · [Pruebas](#-pruebas) · [Limitaciones](#-lo-que-todavía-no-existe) · [Contribuir](#-contribuir)
 
 </div>
-
----
 
 **FinanCity** es un simulador financiero educativo de nueva generación que rechaza las aburridas clases de economía tradicional. Te pone al mando de una vida virtual donde cada mes debes tomar decisiones: trabajar, estudiar, pagar deudas, hacer mercado e intentar construir un fondo de ahorros sólido frente a las eventualidades de la vida.
 
@@ -35,7 +28,7 @@
 
 ---
 
-## 📱 Capturas
+## 🎬 Vista rápida
 
 Web y API corridas en local con una base de datos compatible con MySQL y un jugador ficticio:
 
@@ -58,8 +51,6 @@ Web y API corridas en local con una base de datos compatible con MySQL y un juga
   </tr>
 </table>
 
----
-
 ## ✨ Características
 
 - 📈 **Motor Económico (Regla 50/30/20)**: Clasifica la salud financiera del jugador en tiempo real.
@@ -68,8 +59,6 @@ Web y API corridas en local con una base de datos compatible con MySQL y un juga
 - 🕒 **Motor de Turnos**: Procesamiento mensual centralizado en transacciones SQL seguras.
 - 🎯 **Motor Lúdico**: Misiones automatizadas que recompensan el buen comportamiento financiero.
 - 📱 **Soporte Offline (PWA)**: La web se compila con `vite-plugin-pwa` (manifiesto y service worker que guarda la interfaz). Las acciones que usan la API (crear jugador, empleo, cursos, préstamos y avanzar mes) necesitan conexión: la sincronización de turnos sin conexión todavía no está implementada.
-
----
 
 ## 🏗️ Arquitectura
 
@@ -98,9 +87,9 @@ Financity/
 ```
 </details>
 
----
+La especificación completa está en [docs/FULL_SPEC.md](docs/FULL_SPEC.md).
 
-## 🚀 Inicio Rápido
+## 🚀 Inicio rápido
 
 ### Requisitos Mínimos
 
@@ -145,8 +134,6 @@ Financity/
 
 > La API escuchará en el puerto **3000** y la Web en el de Vite **(5173)**. Si solo necesitas una de las dos, usa `npm run dev --workspace=backend` o `npm run dev --workspace=web`. Si vuelves a compilar el `core`, reinicia la web con `npm run dev --workspace=web -- --force` para que Vite tome los cambios.
 
----
-
 ## 🧪 Pruebas
 
 El núcleo ha sido construido usando **TDD**. Garantizamos que las simulaciones matemáticas y el cálculo del motor no tienen desvíos, y que la API REST interactúa correctamente con la Base de Datos.
@@ -164,21 +151,18 @@ Para ejecutar todas las pruebas a nivel global:
 npm run test
 ```
 
----
+## 🔒 Seguridad
 
-## 🚧 Limitaciones conocidas
+- **El registro guarda la contraseña sin cifrar** (`AuthController.ts`) y la API no pide autenticación: úsala solo en local y con datos inventados hasta corregirlo.
+- CORS acepta cualquier origen.
+- El repositorio versiona `backend/.env` con una conexión de ejemplo local. Antes de poner datos reales, sácalo del control de versiones y usa `backend/.env.example`.
+- Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
+
+## 🚧 Lo que todavía no existe
 
 - **Mi Casa usa datos locales:** muestra un perfil de ejemplo en memoria, no el jugador guardado en la base de datos.
 - **Inversiones y Tienda** aparecen en el mapa, pero todavía no tienen pantalla.
 - La URL de la API (`http://localhost:3000`) está fija en el código de la web.
-
----
-
-<div align="center">
-  <i>Desarrollado con ❤️ aplicando Clean Architecture y Spec-Driven Development</i>
-</div>
-
----
 
 ## 🤝 Contribuir
 
