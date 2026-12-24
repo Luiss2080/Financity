@@ -153,7 +153,9 @@ npm run test
 
 ## 🔒 Seguridad
 
-- **El registro guarda la contraseña sin cifrar** (`AuthController.ts`) y la API no pide autenticación: úsala solo en local y con datos inventados hasta corregirlo.
+- El registro guarda la contraseña con hash `scrypt` y la respuesta no la incluye.
+- **La API no pide autenticación**: úsala solo en local y con datos inventados hasta agregar el inicio de sesión.
+- Las cuentas creadas antes de este cambio conservan la contraseña en texto plano: vuelve a crear la base local.
 - CORS acepta cualquier origen.
 - El repositorio versiona `backend/.env` con una conexión de ejemplo local. Antes de poner datos reales, sácalo del control de versiones y usa `backend/.env.example`.
 - Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).

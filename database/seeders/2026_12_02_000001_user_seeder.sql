@@ -14,7 +14,7 @@ SET NAMES utf8mb4;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-INSERT INTO `user` (`id`, `email`, `password`, `createdAt`) VALUES ('3aee76b2-434e-41f2-89e6-bc6c2468a014','test@financity.com','Password123!','2026-09-27 06:38:22.954'),('974151d3-3823-4d5c-adb2-b7e11e5605ec','test_1790492749748@financity.com','Password123!','2026-09-27 07:05:49.814');
+INSERT INTO `user` (`id`, `email`, `password`, `createdAt`) VALUES ('3aee76b2-434e-41f2-89e6-bc6c2468a014','test@financity.com','scrypt$b5d8797e79172d3524c1af2a60640c6b$a47b3ed38166b669378d1a0c133cd002b85a97d654c9499bb4108db4a63a01e9dba977aa867c9bdae936b7c578838570b4d60e1cebd09d8e69f2ba2f9c3b1f08','2026-09-27 06:38:22.954'),('974151d3-3823-4d5c-adb2-b7e11e5605ec','test_1790492749748@financity.com','scrypt$1f576e1462bf7474c75050ccb1c911df$9a0d36442d119fe26df84fea0b909331a751e8272c4f645136334d943470bf3fcb4a7b3eba6ce3a0c60367ce52f6e9d34652d9b202d9878c1bcae70d642ae2fe','2026-09-27 07:05:49.814');
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
