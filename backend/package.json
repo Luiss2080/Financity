@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "ts-node --transpile-only src/server.ts",
     "test": "jest",
     "postinstall": "prisma generate || exit 0"
   },

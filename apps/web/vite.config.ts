@@ -5,6 +5,10 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // `core` es un paquete enlazado del monorepo compilado a CommonJS: hay que preempaquetarlo en desarrollo.
+  optimizeDeps: {
+    include: ['core'],
+  },
   plugins: [
     tailwindcss(),
     react(),

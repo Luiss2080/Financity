@@ -6,7 +6,7 @@ import SavingsGoalCard from '../modules/savings/components/SavingsGoalCard';
 import BudgetChart from '../modules/analytics/components/BudgetChart';
 
 export default function HousePage() {
-  const { profile, budgetEngine, addIncome, addExpense, error, clearError } = useGameStore();
+  const { profile, budgetEngine, healthScore, addIncome, addExpense, error, clearError } = useGameStore();
   const [expenseName, setExpenseName] = useState('');
   const [expenseAmount, setExpenseAmount] = useState('');
 
@@ -36,11 +36,11 @@ export default function HousePage() {
             <div className="flex items-center gap-3">
               <h1 className="text-2xl font-bold text-slate-800">Hola, {profile.name} 👋</h1>
               <div className={`px-3 py-1 rounded-full text-sm font-bold ${
-                useGameStore(s => s.healthScore) >= 80 ? 'bg-emerald-100 text-emerald-700' : 
-                useGameStore(s => s.healthScore) >= 50 ? 'bg-amber-100 text-amber-700' : 
+                healthScore >= 80 ? 'bg-emerald-100 text-emerald-700' : 
+                healthScore >= 50 ? 'bg-amber-100 text-amber-700' : 
                 'bg-rose-100 text-rose-700'
               }`}>
-                Score: {useGameStore(s => s.healthScore)}
+                Score: {healthScore}
               </div>
             </div>
             <p className="text-slate-500">Edad: {profile.age} años</p>
